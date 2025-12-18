@@ -1,0 +1,204 @@
+/* Layout styles - grid and flexbox structures */
+.section {
+  padding-block: var(--spacing-2xl);
+  padding-inline: var(--spacing-md);
+}
+
+.container {
+  max-width: 1200px;
+  margin-inline: auto;
+  width: 100%;
+  padding-inline: var(--spacing-md);
+}
+
+/* Increase container width on very large screens */
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1400px;
+  }
+}
+
+/* Hero layout */
+.hero-content {
+  max-width: 1200px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-2xl);
+  align-items: start; /* Start alignment for mobile stacking */
+}
+
+/* Reduce spacing when items stack vertically */
+@media (max-width: 1023px) {
+  .hero-content {
+    gap: var(--spacing-lg); /* Reduce gap from 4rem to 2rem when stacked */
+  }
+}
+
+/* Use more width on large screens */
+@media (min-width: 1400px) {
+  .hero-content {
+    max-width: 1400px;
+  }
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  max-width: 600px;
+  justify-content: center; /* Vertically center content within the column */
+}
+
+/* Reduce spacing between text elements when stacked */
+@media (max-width: 1023px) {
+  .hero-text {
+    gap: var(--spacing-sm); /* Reduce gap from 1.5rem to 1rem when stacked */
+  }
+}
+
+/* Allow text to use more width on very large screens */
+@media (min-width: 1400px) {
+  .hero-text {
+    max-width: 700px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-content {
+    grid-template-columns: 1fr 1fr;
+    align-items: center; /* Vertically center both columns */
+    gap: var(--spacing-xl);
+  }
+  
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Center content vertically within column */
+    align-self: center;
+    margin: 0; /* Remove any margins */
+    padding: 0; /* Remove any padding */
+  }
+  
+  .hero-visual {
+    margin: 0; /* Remove all margins */
+    padding: 0; /* Remove all padding */
+    display: flex;
+    align-items: center; /* Center mockup vertically */
+    justify-content: center;
+    align-self: center;
+  }
+}
+
+/* Ensure hero-visual is centered on mobile */
+@media (max-width: 1023px) {
+  .hero-content {
+    justify-items: center;
+  }
+  
+  .hero-text {
+    align-items: center;
+    text-align: center;
+  }
+  
+  .hero-visual {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+}
+
+/* Features grid */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+  margin-block-start: var(--spacing-xl);
+}
+
+/* How it works grid */
+.how-it-works {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-lg);
+  margin-block-start: var(--spacing-xl);
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .how-it-works {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Testimonial layout */
+.testimonial {
+  max-width: 800px;
+  margin-inline: auto;
+}
+
+/* Footer layout */
+.footer-content {
+  max-width: 1200px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  align-items: center;
+  text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  gap: var(--spacing-lg);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Responsive breakpoints */
+@media (min-width: 768px) {
+  .section {
+    padding-block: var(--spacing-2xl);
+    padding-inline: var(--spacing-lg);
+  }
+  
+  .footer-content {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: start;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding-block: var(--spacing-2xl);
+    padding-inline: var(--spacing-xl);
+  }
+}
+
+/* Reduce vertical spacing on very large screens */
+@media (min-width: 1400px) {
+  .section {
+    padding-block: var(--spacing-xl);
+  }
+  
+  .hero-content {
+    gap: var(--spacing-xl);
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 767px) {
+  .features {
+    grid-template-columns: 1fr;
+  }
+  
+  .how-it-works {
+    grid-template-columns: 1fr;
+  }
+  
+  .section {
+    padding-block: var(--spacing-xl);
+    padding-inline: var(--spacing-md);
+  }
+}

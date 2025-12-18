@@ -1,0 +1,1095 @@
+/* Component styles - Hero, Features, How It Works, Testimonial, Footer */
+.section-header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--color-heading);
+  line-height: 1.2;
+}
+
+.section-subtitle {
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  color: var(--color-text);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+  font-weight: 400;
+  border-bottom: none;
+}
+
+/* Hero section */
+.hero {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-block-start: var(--spacing-2xl); /* Top padding for all screen sizes */
+  padding-block-end: var(--spacing-2xl);
+}
+
+/* Add bottom spacing on tablet/mobile to prevent touching features section */
+@media (max-width: 1023px) {
+  .hero {
+    padding-block-end: var(--spacing-2xl);
+  }
+  
+  .hero-visual {
+    margin-bottom: var(--spacing-lg);
+  }
+}
+
+/* Reduce hero height on large screens to reduce whitespace */
+@media (min-width: 1400px) {
+  .hero {
+    min-height: 70vh;
+  }
+}
+
+/* Mobile: Show mockup but scaled down */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+/* Remove top margin on mobile - let grid handle alignment */
+@media (max-width: 1023px) {
+  .hero-visual {
+    margin-top: 0;
+  }
+}
+
+/* Base mockup styles - apply to all screen sizes */
+.hero-dashboard-mockup {
+  background: var(--color-card-background);
+  border-radius: var(--radius-2xl);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.dashboard-header {
+  background: var(--color-surface);
+  padding: var(--spacing-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dashboard-logo {
+  width: 80px;
+  height: 8px;
+  background: var(--color-primary);
+  border-radius: var(--radius-md);
+}
+
+.dashboard-menu {
+  display: flex;
+  gap: 4px;
+}
+
+.dashboard-menu span {
+  width: 4px;
+  height: 4px;
+  background: var(--color-text-secondary);
+  border-radius: 50%;
+}
+
+.dashboard-content {
+  flex: 1;
+  padding: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.dashboard-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-heading);
+}
+
+.dashboard-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.progress-label {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 75%;
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: var(--radius-md);
+}
+
+.progress-text {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+/* Task Cards */
+.dashboard-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  flex: 1;
+}
+
+.task-card {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: flex-start;
+  padding: var(--spacing-sm);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.task-checkbox {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--color-border);
+  border-radius: 4px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.task-checkbox.checked {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  position: relative;
+}
+
+.task-checkbox.checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--color-primary-text);
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.task-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.task-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-heading);
+  line-height: 1.4;
+  flex: 1;
+}
+
+.task-deadline {
+  font-size: 0.7rem;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.task-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.task-tags {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.task-tag {
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.25rem;
+  line-height: 1.2;
+}
+
+.task-tag.tag-high {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+}
+
+.task-tag.tag-medium {
+  background: rgba(245, 158, 11, 0.1);
+  color: #d97706;
+}
+
+.task-tag.tag-design {
+  background: rgba(59, 130, 246, 0.1);
+  color: #2563eb;
+}
+
+.task-tag.tag-strategy {
+  background: rgba(139, 92, 246, 0.1);
+  color: #7c3aed;
+}
+
+.task-avatars {
+  display: flex;
+  gap: -4px;
+  align-items: center;
+}
+
+.task-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--color-card-background);
+  flex-shrink: 0;
+}
+
+.task-avatar.avatar-1 {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.task-avatar.avatar-2 {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  margin-left: -6px;
+}
+
+.task-avatar.avatar-3 {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  margin-left: -6px;
+}
+
+.task-avatar-more {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 2px solid var(--color-card-background);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  margin-left: -6px;
+}
+
+.task-card .task-checkbox.checked + .task-info .task-title {
+  text-decoration: line-through;
+  color: var(--color-text-secondary);
+  opacity: 0.7;
+}
+
+/* Remove strikethrough for "Done" tasks, keep checked state */
+.task-card.task-done .task-checkbox.checked + .task-info .task-title {
+  text-decoration: none;
+}
+
+/* Interactive state - active/hover effect */
+.task-card.task-active {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(76, 81, 191, 0.1);
+  background: rgba(76, 81, 191, 0.02);
+}
+
+.task-meta {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  margin-top: 2px;
+}
+
+.dashboard-action {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--spacing-sm);
+}
+
+.dashboard-button {
+  width: auto;
+  min-width: 120px;
+  height: 32px;
+  background: var(--color-primary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0 0.75rem;
+}
+
+.dashboard-button-icon {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-primary-text);
+  line-height: 1;
+}
+
+.dashboard-button-text {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-primary-text);
+}
+
+/* Mobile: Size adjustments */
+@media (max-width: 1023px) {
+  .hero-dashboard-mockup {
+    width: 100%;
+    max-width: 320px;
+    height: 280px;
+    margin: 0 auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    text-align: left;
+  }
+  
+  .hero-text {
+    text-align: left;
+  }
+  
+  .cta-wrapper {
+    align-items: flex-start;
+  }
+  
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  /* Desktop: Size adjustments */
+  .hero-dashboard-mockup {
+    width: 100%;
+    max-width: 500px;
+    height: 400px;
+  }
+  
+  /* Subtle gradient background behind mockup */
+  .hero-visual {
+    position: relative;
+  }
+  
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(circle, rgba(76, 81, 191, 0.03) 0%, rgba(255, 255, 255, 0) 70%);
+    pointer-events: none;
+    z-index: -1;
+  }
+  
+  /* Smaller screens adjustment */
+  @media (min-width: 1024px) and (max-width: 1200px) {
+    .hero-dashboard-mockup {
+      max-width: 450px;
+      height: 360px;
+    }
+    
+    .dashboard-content {
+      padding: var(--spacing-sm);
+      gap: var(--spacing-sm);
+    }
+    
+    .task-card {
+      padding: 0.5rem;
+    }
+  }
+}
+
+/* Mobile: Scale down mockup instead of hiding */
+@media (max-width: 1023px) {
+  .hero-visual::before {
+    width: 140%;
+    height: 140%;
+  }
+  
+  .dashboard-content {
+    padding: var(--spacing-sm);
+    gap: var(--spacing-sm);
+  }
+  
+  .task-card {
+    padding: 0.5rem;
+  }
+  
+  .task-title {
+    font-size: 0.8rem;
+  }
+  
+  .task-tag {
+    font-size: 0.6rem;
+    padding: 0.1rem 0.3rem;
+  }
+  
+  .task-avatar,
+  .task-avatar-more {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .task-avatar-more {
+    font-size: 0.55rem;
+  }
+  
+  .dashboard-header {
+    padding: 0.5rem;
+  }
+  
+  .dashboard-title {
+    font-size: 1rem;
+  }
+  
+  .progress-label,
+  .progress-text {
+    font-size: 0.7rem;
+  }
+  
+  .task-meta {
+    font-size: 0.7rem;
+  }
+}
+
+/* Very small screens: further scale down */
+@media (max-width: 480px) {
+  .hero-dashboard-mockup {
+    max-width: 280px;
+    height: 240px;
+  }
+  
+  .dashboard-content {
+    padding: 0.5rem;
+    gap: 0.5rem;
+  }
+  
+  .task-card {
+    padding: 0.4rem;
+  }
+  
+  .task-title {
+    font-size: 0.75rem;
+  }
+  
+  .task-tag {
+    font-size: 0.55rem;
+    padding: 0.1rem 0.25rem;
+  }
+  
+  .task-avatar,
+  .task-avatar-more {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .task-avatar-more {
+    font-size: 0.5rem;
+  }
+}
+
+.hero h1 {
+  margin-block-end: 1.5rem;
+  margin-block-start: 0;
+  line-height: 1.2;
+}
+
+.hero p {
+  font-size: clamp(1.125rem, 2.5vw, 1.25rem);
+  color: var(--color-text);
+  margin-block-end: 2rem;
+  margin-block-start: 0;
+}
+
+/* Reduce spacing when stacked vertically */
+@media (max-width: 1023px) {
+  .hero h1 {
+    margin-block-end: 1rem; /* Reduce from 1.5rem to 1rem */
+  }
+  
+  .hero p {
+    margin-block-end: 1.5rem; /* Reduce from 2rem to 1.5rem */
+  }
+  
+  .cta-wrapper {
+    margin-top: 1rem; /* Reduce from 1.5rem to 1rem */
+  }
+}
+
+/* CTA wrapper for button and trust text */
+.cta-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem; /* 8px - tight gap to group button and subtext as single unit */
+  margin-top: 1.5rem; /* 24px spacing from description */
+}
+
+/* When hero items stack vertically (tablet and mobile), center the CTA wrapper and its contents */
+@media (max-width: 1023px) {
+  .hero-text {
+    align-items: center; /* Center all content in hero-text */
+    text-align: center; /* Center text alignment */
+  }
+  
+  .cta-wrapper {
+    align-items: center; /* Center button and text horizontally */
+    width: 100%;
+    justify-content: center; /* Center flex items */
+  }
+  
+  .cta-button {
+    align-self: center; /* Center button within flex container */
+  }
+  
+  .cta-trust-text {
+    text-align: center; /* Center trust text */
+    align-self: center; /* Center text within flex container */
+  }
+}
+
+.cta-button {
+  background-color: var(--color-primary);
+  color: var(--color-primary-text);
+  padding: 0.875rem 2.5rem; /* 14px vertical, 40px horizontal - wider for sleek SaaS look */
+  border-radius: var(--radius-md);
+  font-size: 1rem; /* Fixed 16px for consistent, sophisticated look */
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: all 0.2s ease; /* Smooth SaaS-style transition */
+  min-height: 48px; /* Ensure proper touch target */
+  width: fit-content; /* Ensures button doesn't stretch too far */
+  letter-spacing: 0.01em; /* Subtle letter spacing for premium feel */
+}
+
+.cta-button:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-1px); /* Subtle lift */
+  box-shadow: 0 4px 12px rgba(76, 81, 191, 0.25), 0 2px 4px rgba(76, 81, 191, 0.1);
+}
+
+.cta-button:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-md);
+}
+
+/* Trust text below CTA button - "whisper" styling */
+.cta-trust-text {
+  font-size: 0.8rem; /* 13px - readable on mobile */
+  color: #71717a; /* Lighter gray for better mobile contrast */
+  margin: 0;
+  font-weight: 400;
+  letter-spacing: 0.02em; /* More letter spacing for readability on small screens */
+  line-height: 1.5;
+  opacity: 0.9; /* Subtle opacity for whisper effect */
+}
+
+/* Features section */
+.section.features-section {
+  background-color: var(--color-surface);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+  margin-block-start: var(--spacing-xl);
+}
+
+.feature-card {
+  text-align: center;
+  padding: var(--spacing-lg);
+  background: var(--color-card-background); /* White cards like sample project */
+  border-radius: var(--radius-xl); /* 1rem */
+  box-shadow: var(--shadow-md); /* Subtle shadow */
+  transition: all var(--transition-normal);
+  border: 1px solid transparent;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-primary);
+}
+
+/* Primary feature - larger title */
+.feature-card.feature-primary h3 {
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.feature-card.feature-primary:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+
+.feature-icon {
+  color: var(--color-primary);
+  margin: 0 auto 1rem auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(76, 81, 191, 0.1);
+  transition: all var(--transition-normal);
+}
+
+.feature-card:hover .feature-icon {
+  background: rgba(76, 81, 191, 0.15); /* Slightly more opaque on hover */
+  transform: scale(1.05);
+}
+
+.feature-card h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--color-heading);
+  line-height: 1.3;
+}
+
+.feature-card p {
+  color: var(--color-text);
+  line-height: 1.7;
+  font-size: 1rem;
+}
+
+/* How it works section */
+.section.how-it-works-section {
+  background-color: var(--color-surface);
+  position: relative;
+}
+
+/* Divider between sections */
+.section.how-it-works-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, 
+    transparent 0%, 
+    var(--color-border) 20%, 
+    var(--color-border) 80%, 
+    transparent 100%);
+}
+
+.step {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  background: transparent;
+  border-radius: var(--radius-xl);
+  transition: all var(--transition-normal);
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1; /* Above connector line */
+}
+
+.step:hover {
+  transform: translateY(-4px);
+}
+
+/* Step visual with icon and number badge */
+.step-visual {
+  position: relative;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-icon-wrapper {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(76, 81, 191, 0.1) 0%, rgba(76, 81, 191, 0.05) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  transition: all var(--transition-normal);
+  border: 2px solid rgba(76, 81, 191, 0.2);
+}
+
+.step-icon-wrapper svg {
+  width: 48px;
+  height: 48px;
+}
+
+.step:hover .step-icon-wrapper {
+  background: linear-gradient(135deg, rgba(76, 81, 191, 0.15) 0%, rgba(76, 81, 191, 0.1) 100%);
+  border-color: var(--color-primary);
+  transform: scale(1.05);
+  box-shadow: 0 8px 24px rgba(76, 81, 191, 0.15);
+}
+
+/* Modern Number Badge - Small badge on top-right of icon */
+.step-number-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(76, 81, 191, 0.3);
+  border: 3px solid var(--color-card-background);
+  transition: all var(--transition-normal);
+}
+
+.step:hover .step-number-badge {
+  transform: scale(1.15);
+  box-shadow: 0 6px 16px rgba(76, 81, 191, 0.4);
+}
+
+.step h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-block-end: 0.5rem;
+  color: var(--color-heading);
+  line-height: 1.3;
+}
+
+.step p {
+  color: var(--color-text);
+  line-height: 1.7;
+  font-size: 1rem;
+}
+
+/* CTA section */
+.how-it-works-cta {
+  text-align: center;
+  margin-top: var(--spacing-2xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.how-it-works-cta .cta-button {
+  min-width: 200px;
+}
+
+.cta-button.secondary {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  box-shadow: none;
+  position: relative;
+}
+
+.cta-button.secondary:hover {
+  background-color: var(--color-primary);
+  color: var(--color-primary-text);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Tooltip for CTA button */
+.cta-with-tooltip {
+  position: relative;
+}
+
+.cta-tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  background: var(--color-heading);
+  color: var(--color-card-background);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-md);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-normal);
+  pointer-events: none;
+  margin-bottom: 0.5rem;
+  box-shadow: var(--shadow-lg);
+  z-index: 10;
+}
+
+.cta-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: var(--color-heading);
+}
+
+.cta-with-tooltip:hover .cta-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (min-width: 768px) {
+  .how-it-works-cta {
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--spacing-lg);
+  }
+  
+  .how-it-works-cta .cta-button {
+    min-width: 200px;
+  }
+}
+
+/* Testimonial section */
+.testimonial {
+  max-width: 800px;
+  margin-inline: auto;
+  padding: var(--spacing-lg);
+  background: var(--color-card-background); /* White card */
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-normal);
+  border: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.testimonial:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.testimonial-stars {
+  color: #fbbf24;
+  display: flex;
+  gap: 0.25rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.testimonial-quote {
+  font-size: clamp(0.95rem, 2.5vw, 1.375rem); /* Smaller base: scales from 15px to 22px */
+  font-style: italic;
+  color: var(--color-text);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  word-wrap: break-word; /* Ensure long words break properly */
+  overflow-wrap: break-word; /* Modern property for word breaking */
+  hyphens: auto; /* Add hyphens for better text wrapping */
+}
+
+.testimonial-author {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.testimonial-author-name {
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.testimonial-role {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+/* Footer */
+.footer {
+  background-color: var(--color-footer-background);
+  padding-block: 3rem;
+  padding-inline: 1.5rem;
+  margin-block-start: 4rem;
+}
+
+.footer-link {
+  color: var(--color-text-secondary);
+  transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+  color: var(--color-primary);
+}
+
+.footer-copyright {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 768px) {
+  .footer-content {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: start;
+  }
+  
+  .section-title {
+    font-size: 2.5rem;
+  }
+}
+
+/* Tablet: Maintain good spacing */
+@media (max-width: 1023px) and (min-width: 768px) {
+  .hero {
+    padding-block-start: var(--spacing-2xl); /* Good top padding on tablet */
+  }
+}
+
+/* Mobile styles */
+@media (max-width: 767px) {
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .hero h1 {
+    font-size: 2rem;
+  }
+  
+  .hero {
+    min-height: 70vh;
+    padding-block-start: var(--spacing-xl); /* Top padding on mobile */
+    padding-block-end: var(--spacing-2xl);
+  }
+  
+  .hero-text {
+    text-align: center;
+    align-items: center;
+  }
+  
+  .cta-wrapper {
+    align-items: center; /* Center button and text horizontally */
+    width: 100%;
+    gap: 0.5rem; /* 8px - tight gap to group button and subtext as single unit */
+    margin-top: 1.5rem;
+  }
+  
+  .cta-button {
+    width: auto; /* Don't stretch to full width */
+    padding: 1rem 3.25rem; /* 16px vertical, 52px horizontal - wider for better mobile appeal */
+    border-radius: 0.75rem; /* 12px - slightly rounder for friendlier mobile feel */
+    font-size: 1rem;
+    margin: 0 auto; /* Center the button itself horizontally */
+  }
+  
+  .cta-trust-text {
+    text-align: center; /* Center trust text on mobile */
+    font-size: 0.75rem; /* Slightly smaller on mobile */
+    color: #71717a; /* Lighter gray for better mobile contrast */
+    letter-spacing: 0.02em; /* More letter spacing for readability */
+    opacity: 0.9; /* Subtle opacity for whisper effect */
+  }
+}
+
+/* Very small screens: Ensure padding doesn't disappear */
+@media (max-width: 480px) {
+  .hero {
+    padding-block-start: var(--spacing-lg); /* Minimum top padding even on very small screens */
+    min-height: auto; /* Allow natural height */
+  }
+  
+  .hero-text {
+    text-align: center;
+    align-items: center;
+  }
+  
+  .cta-wrapper {
+    align-items: center;
+    width: 100%;
+    gap: 0.5rem; /* 8px - tight gap to group button and subtext as single unit */
+    margin-top: 1.5rem;
+  }
+  
+  .cta-button {
+    width: auto; /* Don't stretch to full width */
+    padding: 1rem 3rem; /* 16px vertical, 48px horizontal - wider for better mobile appeal */
+    border-radius: 0.75rem; /* 12px - slightly rounder for friendlier mobile feel */
+    font-size: 1rem;
+    margin: 0 auto; /* Center the button itself horizontally */
+  }
+  
+  .cta-trust-text {
+    text-align: center; /* Center trust text on mobile */
+    font-size: 0.75rem; /* Slightly smaller on mobile */
+    color: #71717a; /* Lighter gray for better mobile contrast */
+    letter-spacing: 0.02em; /* More letter spacing for readability */
+    opacity: 0.9; /* Subtle opacity for whisper effect */
+  }
+  
+  .hero-visual {
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .feature-card,
+  .step {
+    padding: var(--spacing-md);
+  }
+  
+  .testimonial {
+    padding: var(--spacing-md);
+  }
+  
+  .testimonial-quote {
+    font-size: clamp(0.95rem, 2vw, 1.25rem); /* Smaller on mobile: 15px to 20px */
+    line-height: 1.7; /* Slightly increased line height for readability */
+    margin-bottom: 1.25rem; /* Reduced margin on mobile */
+  }
+  
+  .testimonial-author-name {
+    font-size: 1rem; /* Ensure author name scales */
+  }
+  
+  .testimonial-role {
+    font-size: 0.8rem; /* Slightly smaller role text on mobile */
+  }
+}
