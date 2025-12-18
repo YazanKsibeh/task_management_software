@@ -2,6 +2,10 @@
 
 A clean, modern landing page for a task management software built with React.
 
+## 🌐 Live Demo
+
+Visit the live site: [https://yazanksibeh.github.io/task_management_software/](https://yazanksibeh.github.io/task_management_software/)
+
 ## Technologies Used
 
 ### React + Vite
